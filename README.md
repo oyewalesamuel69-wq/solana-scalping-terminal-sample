@@ -40,3 +40,10 @@ Delivery order proposed for the full job:
 6. Testing under rapid feed updates, clean Git delivery and handover notes
 
 Proposed full-job terms already discussed: US$600, 5 to 7 days after codebase review, full payment before commencement once scope and price are agreed, flexible phasing if budget is fixed.
+
+## Supplementary prototypes
+
+- `supplementary/expansionary-earth-poc.html`: interactive 3D live-data visualisation prototype
+- `supplementary/vsl-prototype.html`: responsive VSL interface prototype
+
+These are supplementary interactive front-end examples, not Solana work.
