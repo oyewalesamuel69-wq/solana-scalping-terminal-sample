@@ -1,0 +1,10 @@
+import { EXECUTION_PRESETS, executionCostSol } from "../lib/execution.ts";
+import { calculatePnl } from "../lib/pnl.ts";
+import { buildRiskBadge } from "../lib/risk.ts";
+import { BackendTpSlWatcher } from "../lib/tpsl.ts";
+const watcher = new BackendTpSlWatcher({ name: "pumpportal", async sell(order, reason) { return { signature: `mock-${reason}-${order.id}` }; } });
+watcher.arm({ id: "1", wallet: "wallet", mint: "MOONCAT", entryPriceSol: 0.000003894, takeProfitPercent: 60, stopLossPercent: 25, sellPercent: 100, status: "armed", idempotencyKey: "wallet:MOONCAT:sell:1" });
+console.log("Execution preset", EXECUTION_PRESETS.fast, "cost SOL", executionCostSol(EXECUTION_PRESETS.fast));
+console.log("PnL", calculatePnl({ mint: "MOONCAT", entryPriceSol: 0.000003894, tokenAmount: 128400, entryCostSol: 0.5, feesPaidSol: 0.0045, realisedProceedsSol: 0, realisedTokenAmount: 0 }, 0.00000482));
+console.log("Risk", buildRiskBadge({ mintAuthority: null, freezeAuthority: null, topHolders: Array.from({length:10},()=>({pct:2.14})) }));
+console.log("TP tick", await watcher.onPriceTick("MOONCAT", 0.0000064));
